@@ -176,3 +176,13 @@ input,textarea{transition:border-color .2s,box-shadow .2s}input:focus,textarea:f
 .rc.lk i{background:linear-gradient(135deg,#0a66c2,#004182)}
 .dock .lk{background:linear-gradient(135deg,#0a66c2,#004182)}
 .reach{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));max-width:920px}
+
+/* v5.1: solid-colour headings (gradient text broke under forced dark mode); keep the look with an accent bar */
+:root{color-scheme:dark}[data-theme=light]{color-scheme:light}
+h2,[data-theme=light] h2{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--cream)!important}
+.hero h1 .orange,.role1,.hero .orange,.hero h1 .o,.hero h1 em,.hero .role .o{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important}
+.sv i{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--or)!important}
+.sec h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--g1);margin-top:14px}
+.dock{transition:transform .3s,opacity .3s}.dock.away{transform:translateY(90px);opacity:0;pointer-events:none}
+@media(max-width:640px){.dock a{width:42px;height:42px}.dock{bottom:12px;gap:8px}}
+.pc .n{color:#fff!important}
