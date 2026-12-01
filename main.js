@@ -73,3 +73,6 @@ document.querySelectorAll('.sec h2,.tl li,.chips li,.serv li,.about>*,.two>*,.sk
 
 // certificates: filled from window.CERTS in projects.js (section stays hidden while the list is empty)
 (function(){var C=window.CERTS||[],sec=document.getElementById('certs'),box=document.getElementById('certlist');if(!C.length||!sec)return;C.forEach(function(c){var a=document.createElement(c.link?'a':'div');a.className='cert reveal in';if(c.link){a.href=c.link;a.target='_blank';a.rel='noopener'}if(c.img){var im=document.createElement('img');im.src=c.img;im.alt=c.title;im.loading='lazy';a.appendChild(im)}var d=document.createElement('div');d.innerHTML='<h3></h3><p></p>';d.firstChild.textContent=c.title;d.lastChild.textContent=(c.by||'')+(c.year?' · '+c.year:'');a.appendChild(d);box.appendChild(a)});sec.hidden=false})();
+
+// hide the floating buttons while scrolling down on small screens
+(function(){var d=document.querySelector('.dock'),y=scrollY;if(!d)return;addEventListener('scroll',function(){var n=scrollY;if(matchMedia('(max-width:640px)').matches)d.classList.toggle('away',n>y&&n>300);else d.classList.remove('away');y=n},{passive:true})})();
