@@ -1,0 +1,34 @@
+/* ============================================================
+   PROJECTS  -  this is the only file you edit to add work.
+   To add a project: copy one block below, paste it at the END of
+   the list (before the last ]), then change the words and the image
+   file name. Upload the image to the same folder as this file.
+   cat:   pharma | brand | social
+   img:   the image file name, e.g. 'my-new-post.webp'
+   more:  OPTIONAL extra slides, e.g. more:['slide2.webp','slide3.webp']
+   link:  OPTIONAL Behance link
+   ============================================================ */
+window.PROJECTS=[
+{cat:'pharma',feat:true,title:'Therapeutic Areas',kind:'Carousel · Pharma',desc:'A 10-slide carousel: a cover and one slide per specialty, each with its own glowing scene.',img:'ta-cover.webp',more:['ta-cardio.webp','ta-cns.webp','ta-uro.webp','ta-gastro.webp','ta-ortho.webp','ta-peds.webp','ta-consumer.webp','ta-anti.webp','ta-pledge.webp'],names:['Cover','Cardiovascular & Metabolism','Central Nervous System','Urology & Andrology','Gastroenterology','Orthopedics','Pediatrics','Consumer Healthcare','Anti-infective','A pledge for a better life']},
+{cat:'pharma',title:'+1,500 People, One Purpose',kind:'Social post · Pharma group',img:'post-1500.webp'},
+{cat:'pharma',title:'Medication storage tip',kind:'Social post · Pharma',img:'post-storage.webp'},
+{cat:'pharma',title:'No to stigma, yes to support',kind:'Social post · World AIDS Day',img:'post-stigma.webp'},
+{cat:'pharma',title:'The virus is not spread by a handshake',kind:'Social post · World AIDS Day',img:'post-handshake.webp'},
+{cat:'pharma',title:'World AIDS Day, 1 December',kind:'Social post · World AIDS Day',img:'post-aidsday.webp'},
+{cat:'social',wide:true,title:'Campaign design, Instagram',kind:'Instagram campaign · Behance',img:'behance-1.webp',link:'https://www.behance.net/gallery/257269577/campaign-design-Instagram'},
+{cat:'brand',wide:true,title:'Origin Clinic',kind:'Healthcare brand identity · Behance',img:'behance-2.webp',link:'https://www.behance.net/gallery/255665525/Origin-Clinic-Healthcare-Brand-Identity'},
+{cat:'brand',wide:true,title:'Aurevia',kind:'Perfume brand identity · Behance',img:'behance-3.webp',link:'https://www.behance.net/gallery/255146363/Aurevia-Perfume-Brand-Identity'},
+{cat:'brand',wide:true,title:'Kitsush',kind:'Modern sushi brand identity · Behance',img:'behance-4.webp',link:'https://www.behance.net/gallery/253003059/Kitsush-Modern-Sushi-Brand-Identity'},
+{cat:'social',wide:true,title:'Breeze cafe',kind:'Social post · Behance',img:'behance-5.webp',link:'https://www.behance.net/gallery/212713173/Breeze-cafe'}
+];
+
+
+/* ============================================================
+   CERTIFICATES - the "Certificates" section appears on its own
+   once you add one here. Upload the certificate image to the
+   same folder. Copy one line per certificate:
+   {title:'Certificate name',by:'Who gave it',year:'2026',img:'file-name.webp'},
+   ============================================================ */
+window.CERTS=[
+{title:'Adobe Certified Professional: Visual Design Using Adobe Photoshop',by:'Adobe · ID w9VHD-FaD9 on verify.certiport.com',year:'2026',img:'cert-adobe-photoshop.webp',link:'adobe-photoshop-certificate.pdf'},
+];
