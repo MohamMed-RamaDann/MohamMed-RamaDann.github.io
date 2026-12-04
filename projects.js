@@ -21,6 +21,7 @@ window.PROJECTS=[
 {cat:'brand',wide:true,title:'Kitsush',kind:'Modern sushi brand identity · Behance',img:'behance-4.webp',link:'https://www.behance.net/gallery/253003059/Kitsush-Modern-Sushi-Brand-Identity'},
 {cat:'social',wide:true,title:'Campaign design, Instagram',kind:'Instagram campaign · Behance',img:'behance-1.webp',link:'https://www.behance.net/gallery/257269577/campaign-design-Instagram'},
 {cat:'posters',title:'Typography posters',kind:'Poster series · Type and photo',img:'type-1.webp',more:['type-2.webp','type-3.webp','type-4.webp'],names:['Never mind','Yes you can','But insist','His time will pay']},
+{cat:'ai',title:'Doctor × Internet, Round 01',kind:'AI video · Health awareness',desc:'A doctor steps into the ring against the internet to take on medical misinformation.',img:'doctor-vs-internet.webp',vid:'doctor-vs-internet.mp4'},
 {cat:'ai',title:'The Boy and the Future City',kind:'AI video · Cinematic story',img:'ai-street.webp',vid:'ai-street.mp4'},
 {cat:'posters',title:'Jiwar, Siwa Oasis',kind:'Poster · Tourism',img:'jiwar.webp'},
 {cat:'pharma',title:'+1,500 People, One Purpose',kind:'Social post · Pharma group',img:'post-1500.webp'},
