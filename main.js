@@ -1,7 +1,7 @@
-(function(){
-var I='';
-var I='';
-var P=window.PROJECTS.map(function(p){var imgs=p.more?[I+p.img].concat(p.more.map(function(x){return I+x})):(p.vid?[I+p.vid]:[I+p.img]);return Object.assign({},p,{imgs:imgs,poster:I+p.img})});
+window.PF_BOOT=function(){
+var P=(window.PROJECTS||[]).slice();
+var curF='all';
+function L(v){if(v==null)return '';if(typeof v==='string')return v;var ar=document.documentElement.lang==='ar';return (ar&&v.ar)?v.ar:(v.en||v.ar||'')}
 var isVid=function(s){return /\.mp4(\?|$)/i.test(s)};
 var $=function(s){return document.querySelector(s)};
 var grid=$('#grid');
@@ -13,12 +13,12 @@ function render(f){
     if(f!=='all'&&p.cat!==f&&!(p.feat&&f==='pharma'))return;
     var b=document.createElement('button');b.type='button';b.className='pc reveal'+(p.feat?' feat':'')+(p.wide?' wide':'');b.dataset.i=i;
     b.style.setProperty('--d',((i%8)*45)+'ms');
-    b.setAttribute('aria-label','Open '+p.title);
+    b.setAttribute('aria-label','Open '+L(p.t));
     var lz=i<3?'eager':'lazy';
     if(p.feat){
-      b.innerHTML='<img class="cv" loading="'+lz+'" src="'+p.poster+'" alt="'+esc(p.title)+' cover"><div class="m"><span class="k">'+esc(p.kind)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="strip">'+p.imgs.slice(1,6).filter(function(s){return !isVid(s)}).map(function(s){return'<img loading="lazy" src="'+s+'" alt="">'}).join('')+'</div></div><span class="n">'+p.imgs.length+' slides</span>';
+      b.innerHTML='<img class="cv" loading="'+lz+'" src="'+p.poster+'" alt="'+esc(L(p.t))+' cover"><div class="m"><span class="k">'+esc(L(p.k))+'</span><h3>'+esc(L(p.t))+'</h3>'+(L(p.d)?'<p>'+esc(L(p.d))+'</p>':'')+'<div class="strip">'+p.imgs.slice(1,6).filter(function(s){return !isVid(s)}).map(function(s){return'<img loading="lazy" src="'+s+'" alt="">'}).join('')+'</div><span class="n" dir="ltr">'+p.imgs.length+' slides</span></div>';
     }else{
-      b.innerHTML='<img loading="'+lz+'" src="'+p.poster+'" alt="'+esc(p.title)+'">'+(p.imgs.some(isVid)?'<span class="play" aria-hidden="true">▶</span>':'')+'<div class="m"><span class="k">'+esc(p.kind)+'</span><h3>'+esc(p.title)+'</h3></div>';
+      b.innerHTML='<img loading="'+lz+'" src="'+p.poster+'" alt="'+esc(L(p.t))+'">'+(p.imgs.some(isVid)?'<span class="play" aria-hidden="true">▶</span>':'')+'<div class="m"><span class="k">'+esc(L(p.k))+'</span><h3>'+esc(L(p.t))+'</h3></div>';
     }
     grid.appendChild(b);
     }catch(err){}
@@ -29,10 +29,10 @@ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
 function observe(){document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')})}
 var sweep=function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)el.classList.add('in')})};addEventListener('scroll',sweep,{passive:true});setTimeout(sweep,1200);
 render('all');
-$('#filters').addEventListener('click',function(e){var b=e.target.closest('.f');if(!b)return;document.querySelectorAll('.f').forEach(function(x){x.classList.toggle('on',x===b)});render(b.dataset.f)});
+$('#filters').addEventListener('click',function(e){var b=e.target.closest('.f');if(!b)return;document.querySelectorAll('.f').forEach(function(x){x.classList.toggle('on',x===b)});curF=b.dataset.f;render(curF)});
 // lightbox
 var lb=$('#lb'),cur=null,idx=0,last=null;
-function show(){var p=P[cur],s=p.imgs[idx],v=$('#lbv'),im=$('#lbi');if(isVid(s)){im.hidden=true;v.hidden=false;if(v.getAttribute('src')!==s)v.src=s;v.poster=p.poster;v.currentTime=0;v.play().catch(function(){})}else{v.pause();v.hidden=true;v.removeAttribute('src');v.load();im.hidden=false;im.style.opacity=0;im.onload=function(){im.style.opacity=1};im.src=s;im.alt=p.title}$('#lbt').textContent=p.title;$('#lbd').textContent=(p.names?p.names[idx]:p.kind);$('#lbc').textContent=p.imgs.length>1?(idx+1)+' / '+p.imgs.length:(p.link?'View on Behance: '+p.link.replace('https://www.',''):'');var one=p.imgs.length<2;$('#lbp').style.display=$('#lbn').style.display=one?'none':''}
+function show(){var p=P[cur],s=p.imgs[idx],v=$('#lbv'),im=$('#lbi');if(isVid(s)){im.hidden=true;v.hidden=false;if(v.getAttribute('src')!==s)v.src=s;v.poster=p.poster;v.currentTime=0;v.play().catch(function(){})}else{v.pause();v.hidden=true;v.removeAttribute('src');v.load();im.hidden=false;im.style.opacity=0;im.onload=function(){im.style.opacity=1};im.src=s;im.alt=L(p.t)}$('#lbt').textContent=L(p.t);$('#lbd').textContent=(p.names&&p.names[idx]?p.names[idx]:L(p.k));$('#lbc').textContent=p.imgs.length>1?(idx+1)+' / '+p.imgs.length:(p.link?'View on Behance: '+p.link.replace('https://www.',''):'');var one=p.imgs.length<2;$('#lbp').style.display=$('#lbn').style.display=one?'none':''}
 function open(i){cur=i;idx=0;last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show();$('#lbx').focus()}
 function close(){var v=$('#lbv');v.pause();lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
 function step(d){var n=P[cur].imgs.length;idx=(idx+d+n)%n;show()}
@@ -47,7 +47,7 @@ var bg=$('#burger'),ln=$('#links');bg.onclick=function(){var o=ln.classList.togg
 var AR={nav_sv:'الخدمات',nav_work:'الأعمال',nav_about:'عني',nav_exp:'الخبرة',nav_edu:'التعليم',nav_tools:'المهارات',nav_contact:'تواصل',open:'متاح لمشاريع فريلانس',hi:'أهلاً، أنا',role1:'مصمم',role2:'جرافيك',lead:'مصمم جرافيك مبتدئ من مصر. بصمّم بوستات سوشيال وكاروسيل وهويات بصرية لشركات الأدوية والعلامات الاستهلاكية، وبستخدم أدوات الذكاء الاصطناعي لما تحسّن الشغل مش بس تسرّعه.',cta_work:'شوف الأعمال',cta_contact:'تواصل',st1:'مشروع معروض',st2:'تصميمات عربي / إنجليزي',st3:'شهادة Adobe Certified Professional',sub:'مصمم جرافيك · مصر',f_all:'الكل',f_pharma:'أدوية',f_brand:'هوية بصرية',f_social:'سوشيال',f_posters:'بوسترات',f_ai:'فيديوهات AI',work_h:'بوستات وكاروسيل وهويات بصرية وبوسترات وفيديوهات AI.',work_note:'اضغط على أي مشروع لفتحه. المزيد على Behance.',about_h:'أفكار واضحة، مشهد بمشهد.',about_1:'أنا مصمم جرافيك مبتدئ من مصر. اتدربت في مطبعة ودرست الجرافيك ديزاين في منحة من وزارة الاتصالات مع Digilians، ودلوقتي بصمّم بوستات وكاروسيل وعناصر هوية.',about_2:'شغلي بيجمع بين التصميم العربي والإنجليزي، والألوان القوية، والصور المدعومة بالذكاء الاصطناعي، وبراجعها وأنهيها بإيدي.',exp_h:'اشتغلت فين.',t1:'نوفمبر 2026 ← الآن',e1t:'متدرب جرافيك ديزاين',e1d:'مجموعة أدوية، مصر. بوستات سوشيال وكاروسيل وعناصر هوية لصفحات المجموعة.',t2:'أبريل 2026 ← الآن',e2t:'جرافيك ديزاينر، Digilians',e2d:'مبادرة Digital Pioneers. برنامج مهارات رقمية في الجرافيك ديزاين وأدوات أدوبي، وبعمل محتوى بصري وأصول رقمية للمشاريع.',t3:'يونيو – نوفمبر 2024',e3t:'موشن جرافيك ديزاينر، مجال الإعلانات',e3d:'موشن جرافيك ومحتوى متحرك لحملات إعلانات رقمية وسوشيال ميديا.',t4:'تدريب',e4t:'متدرب جرافيك ديزاين، مطبعة',e4d:'كروت شخصية وكروت للعملاء حسب الطلب. الخطوط والألوان والتخطيط والتسلسل البصري، مع تجهيز ملفات جاهزة للطباعة وشغل طباعة حقيقي وتعديلات العملاء.',ongoing:'مستمر',e5t:'مصمم جرافيك فريلانس',e5d:'خمسات و Behance. بوستات وهويات بسيطة وشغل صور لعملاء عرب.',edu_h:'التعليم والتدريب.',ed1t:'منحة تدريبية',ed1:'أخصائي جرافيك ديزاين، DIGILIANS',ed1d:'مبادرة Digital Pioneers، وزارة الاتصالات وتكنولوجيا المعلومات (MCIT) والأكاديمية العسكرية المصرية. منحة مكثفة: جرافيك ديزاين، براندنج، حزمة أدوبي، موشن جرافيك، ذكاء اصطناعي توليدي، مهارات شخصية، قيادة وإنجليزي أعمال.',tools_h:'بشتغل بإيه.',sk1:'التصميم وأدوبي',sk_sm:'تصميم سوشيال ميديا',sk_brand:'براندنج وهوية بصرية',sk_type:'الألوان والخطوط',sk_story:'سرد بصري',sk2:'الذكاء الاصطناعي والأتمتة',sk_ai:'توليد الصور بالذكاء الاصطناعي وكتابة البرومبت',sk_gen:'أدوات الذكاء الاصطناعي التوليدي',sk_n8n:'أتمتة بـ N8N',sk_flow:'سير عمل التصميم والإبداع',sk4:'الشغل مع الفريق',sk_lead:'قيادة وعمل جماعي',sk_comm:'تواصل وعرض',sk_en:'إنجليزي أعمال',sk_prob:'حل مشاكل وإدارة وقت',sk_cre:'تفكير إبداعي والتأقلم',sk3:'كمان في صندوق أدواتي',sv_e:'الخدمات',sv_h:'أعمل لك إيه.',sv1:'بوستات سوشيال ميديا',sv1d:'بوستات منفردة وحملات متناسقة مع ألوان براندك وشكل صفحتك.',sv2:'كاروسيل',sv2d:'سلسلة سلايدات بتشرح فكرة واحدة خطوة بخطوة.',sv3:'هوية بصرية',sv3d:'اتجاه اللوجو والألوان والخطوط وقواعد بسيطة للبراند.',sv4:'ملفات جاهزة للطباعة',sv4d:'أغلفة وكتب وتصميمات طباعة جاهزة بدقة 300 DPI.',pr1:'البريف',pr2:'الأفكار',pr3:'التعديلات',pr4:'الملفات النهائية',ce_e:'الشهادات',ce_h:'كورسات وشهادات.',wa:'واتساب',wa_s:'ابعتلي رسالة مباشرة',fb:'فيسبوك',fb_s:'تابعني أو ابعتلي رسالة',lk:'لينكدإن',lk_s:'البروفايل وسجل الشغل',c_h:'يلا نعمل حاجة حلوة.',c_p:'متاح لشغل فريلانس، عن بعد أو في مصر. ابعت وصف مختصر وموعد التسليم.',totop:'للأعلى ↑',fn:'الاسم',fe:'البريد الإلكتروني',fm:'وصف المشروع',fs:'إرسال'};
 var EN={};document.querySelectorAll('[data-i18n]').forEach(function(el){EN[el.dataset.i18n]=el.textContent});
 var langBtn=$('#lang');
-function setLang(l){var a=l==='ar',D=a?AR:EN;document.documentElement.lang=a?'ar':'en';document.documentElement.dir=a?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(D[k]!=null)el.textContent=D[k]});langBtn.textContent=a?'EN':'عربي';try{localStorage.setItem('lang',l)}catch(e){}}
+function setLang(l){var a=l==='ar',D=a?AR:EN;document.documentElement.lang=a?'ar':'en';document.documentElement.dir=a?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(D[k]!=null)el.textContent=D[k]});langBtn.textContent=a?'EN':'عربي';try{localStorage.setItem('lang',l)}catch(e){}try{render(curF);marq()}catch(e){}}
 langBtn.onclick=function(){setLang(document.documentElement.lang==='ar'?'en':'ar')};
 try{var s=localStorage.getItem('lang');if(s==='ar')setLang('ar')}catch(e){}
 
@@ -64,15 +64,14 @@ document.querySelectorAll('.sec h2,.tl li,.chips li,.serv li,.about>*,.two>*,.sk
 // tilt on hover
 (function(){if(!matchMedia('(hover:hover)').matches)return;grid.addEventListener('mousemove',function(e){var b=e.target.closest('.pc');if(!b||b.classList.contains('feat'))return;var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform='perspective(800px) rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg) translateY(-5px)'});grid.addEventListener('mouseout',function(e){var b=e.target.closest('.pc');if(b)b.style.transform=''})})();
 // contact form: set ENDPOINT after the owner OKs it (e.g. https://formsubmit.co/ajax/EMAIL). Until then it opens a ready email.
-(function(){var ENDPOINT='',MAIL='mohamed.raamadan012@gmail.com',f=document.getElementById('form'),st=document.getElementById('status');f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);if(d.get('_honey'))return;if(!f.checkValidity()){st.textContent='Please fill in all fields.';return}
+(function(){var ENDPOINT='',MAIL=(window.SITE&&window.SITE.email)||'mohamed.raamadan012@gmail.com',f=document.getElementById('form'),st=document.getElementById('status');f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);if(d.get('_honey'))return;if(!f.checkValidity()){st.textContent='Please fill in all fields.';return}
  if(!ENDPOINT){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Project brief from '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+' ('+d.get('email')+')');st.textContent='Opening your email app...';return}
  st.textContent='Sending...';fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:d}).then(function(r){if(!r.ok)throw 0;st.textContent='Thanks. I got your message and will reply soon.';f.reset()}).catch(function(){st.textContent='Could not send. Please email me directly.'})})})();
 
 // marquee of work
-(function(){var t=document.getElementById('track'),h='';P.forEach(function(p){h+='<img loading="lazy" alt="" src="'+p.poster+'">'});t.innerHTML=h+h})();
+function marq(){var t=document.getElementById('track'),h='';if(!t)return;P.forEach(function(p){h+='<img loading="lazy" alt="" src="'+p.poster+'">'});t.innerHTML=h+h}marq();
 // portrait parallax
 (function(){if(!matchMedia('(hover:hover)').matches)return;var c=document.querySelector('.hero .card'),hr=document.querySelector('.hero');hr.addEventListener('mousemove',function(e){var r=hr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)'});hr.addEventListener('mouseleave',function(){c.style.transform=''})})();
-})();
 
 // v3 polish: scroll progress, active nav link, nav shadow
 (function(){var p=document.getElementById('prog'),nav=document.querySelector('.nav'),L=[].slice.call(document.querySelectorAll('.nav a[href^="#"]')),S=L.map(function(a){return document.querySelector(a.getAttribute('href'))});function u(){var h=document.documentElement,m=h.scrollHeight-innerHeight;p.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';nav.classList.toggle('sc',h.scrollTop>10);var y=innerHeight*.35,cur=-1;S.forEach(function(e,i){if(e&&e.getBoundingClientRect().top<y)cur=i});L.forEach(function(a,i){a.classList.toggle('on',i===cur)})}addEventListener('scroll',u,{passive:true});u()})();
@@ -82,3 +81,23 @@ document.querySelectorAll('.sec h2,.tl li,.chips li,.serv li,.about>*,.two>*,.sk
 
 // hide the floating buttons while scrolling down on small screens
 (function(){var d=document.querySelector('.dock'),y=scrollY;if(!d)return;addEventListener('scroll',function(){var n=scrollY;if(matchMedia('(max-width:640px)').matches)d.classList.toggle('away',n>y&&n>300);else d.classList.remove('away');y=n},{passive:true})})();
+
+// ===== الإعدادات اللي جاية من تاب "الإعدادات" (window.SITE) =====
+(function(){
+ var S=window.SITE||{};if(!S)return;
+ function one(s,v){if(!v)return;var e=document.querySelector(s);if(e)e.textContent=v}
+ function all(s,f){document.querySelectorAll(s).forEach(f)}
+ if(S.lead_en)EN.lead=S.lead_en;if(S.lead_ar)AR.lead=S.lead_ar;
+ if(S.about1_en)EN.about_1=S.about1_en;if(S.about1_ar)AR.about_1=S.about1_ar;
+ if(S.about2_en)EN.about_2=S.about2_en;if(S.about2_ar)AR.about_2=S.about2_ar;
+ if(S.name_en){var n=String(S.name_en).trim().split(/\s+/),a=document.querySelector('.hero h1 .cream'),b=document.querySelector('.hero h1 .orange');
+  if(a)a.textContent=n[0]||'';if(b)b.textContent=n.slice(1).join(' ')||'';one('.card .nm',S.name_en)}
+ if(S.photo){var im=document.querySelector('.card img.me');if(im)im.src=S.photo}
+ if(S.email){var m='mailto:'+S.email;all('a[href^="mailto:"]',function(a){a.href=m;if(a.classList.contains('btn')){for(var i=0;i<a.childNodes.length;i++){if(a.childNodes[i].nodeType===3){a.childNodes[i].nodeValue=S.email+' ';break}}}})}
+ if(S.whatsapp){var num=String(S.whatsapp).replace(/\D/g,'');all('a[href*="wa.me"]',function(a){a.href='https://wa.me/'+num});var sm=document.querySelector('.rc.wa small');if(sm)sm.textContent=num.replace(/^20/,'0')}
+ if(S.behance)all('a[href*="behance.net"]',function(a){a.href=S.behance});
+ if(S.linkedin)all('a[href*="linkedin.com"]',function(a){a.href=S.linkedin});
+ if(S.facebook)all('a[href*="facebook.com"]',function(a){a.href=S.facebook});
+ try{setLang(document.documentElement.lang==='ar'?'ar':'en')}catch(e){}
+})();
+};
