@@ -91,7 +91,7 @@ export default function App() {
       <Nav t={t} lang={lang} theme={theme} onLang={() => setLang(lang === 'ar' ? 'en' : 'ar')} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
       <main>
-        <Hero t={t} site={site} lang={lang} />
+        <Hero t={t} site={site} lang={lang} projects={projects.length} />
         <Marquee projects={projects} />
         <WorkRail
           projects={projects}

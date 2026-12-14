@@ -60,10 +60,10 @@ function useRotator(words, enabled) {
   return txt
 }
 
-export default function Hero({ t, site, lang }) {
+export default function Hero({ t, site, lang, projects }) {
   const tilt = useTilt(7)
   const still = reducedMotion()
-  const [count, countRef] = useCountUp(18, !still)
+  const [count, countRef] = useCountUp(projects || 18, !still)
   const words = lang === 'ar'
     ? ['بوستات سوشيال', 'كاروسيل', 'هويات بصرية', 'تصميمات أدوية', 'بوسترات أفلام', 'فيديوهات AI']
     : ['Social posts', 'Carousels', 'Brand identities', 'Pharma visuals', 'Movie posters', 'AI videos']
@@ -97,8 +97,10 @@ export default function Hero({ t, site, lang }) {
           <p className="mt-4 text-[clamp(1.15rem,2.6vw,1.9rem)] font-extrabold leading-tight">
             <span className="text-accent">{t('role1')}</span> {t('role2')}
             <span className="mt-1 block min-h-[1.5em] text-[0.6em] font-normal text-mut" aria-hidden="true">
-              {rot}
-              <span className="ml-0.5 inline-block w-[2px] animate-pulse bg-accent align-middle" style={{ height: '1em' }} />
+              <span className="inline-block align-top">
+                {rot}
+                <span className="ml-0.5 inline-block w-[2px] animate-pulse bg-accent align-middle" style={{ height: '1em' }} />
+              </span>
             </span>
           </p>
 
