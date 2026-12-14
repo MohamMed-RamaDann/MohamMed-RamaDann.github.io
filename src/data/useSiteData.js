@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import SHEET_CONFIG from './sheetConfig.js'
 import SNAPSHOT from './snapshot.js'
-import LOCAL_PROJECTS from './localProjects.js'
 import { buildCerts, buildProjects, buildSettings, parseCsv, rowsToObjects } from './parse.js'
 
 const CACHE_KEY = 'pf-data-v1'
@@ -38,18 +37,10 @@ function fetchCsv(url) {
     }, (e) => { clearTimeout(timer); throw e })
 }
 
-/* المشاريع المحلية بتتضاف في الآخر، وبنسيبها بره لو نفس المشروع بقى موجود في الشيت. */
-function withLocal(list) {
-  const base = list || []
-  const titles = new Set(base.map((p) => (p.t && p.t.en ? p.t.en.toLowerCase() : '')))
-  const extra = (LOCAL_PROJECTS || []).filter((p) => !titles.has((p.t && p.t.en ? p.t.en : '').toLowerCase()))
-  return extra.length ? base.concat(extra) : base
-}
-
 function initial() {
   const cache = readCache()
   return {
-    projects: withLocal((cache && cache.projects) || SNAPSHOT.projects || []),
+    projects: (cache && cache.projects) || SNAPSHOT.projects || [],
     settings: (cache && cache.settings) || SNAPSHOT.settings || {},
     certs: (cache && cache.certs) || SNAPSHOT.certs || [],
     sheetOk: null, // null = لسه مش معروف، true = الشيت اتقرأ، false = بنعرض النسخة المحفوظة
@@ -113,7 +104,7 @@ export default function useSiteData() {
 
     Promise.all([guard(pProj, fbP), guard(pSet, fbS), guard(pCert, fbC)]).then((res) => {
       if (!bad) writeCache(res[0], res[1], res[2])
-      setData({ projects: withLocal(res[0]), settings: res[1], certs: res[2], sheetOk: !bad })
+      setData({ projects: res[0], settings: res[1], certs: res[2], sheetOk: !bad })
     })
   }, [])
 

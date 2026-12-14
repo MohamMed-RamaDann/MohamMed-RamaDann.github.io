@@ -46,7 +46,7 @@ Node 20+. مفيش أي مكتبة مدفوعة ومفيش CDN مدفوع: React
 - شاشة التفاصيل بتشغل الفيديو نفسه (`controls`، `preload="none"`، inline).
 - لو ملف الفيديو مش موجود، الكارت بيرجع لصورة عادية.
 
-`public/media/penicillin.mp4` و `public/media/penicillin-poster.jpg` هما مشروع تجريبي محلي (فيديو البنسلين اللي اتعمل لـ BioMED)، متسجل في `src/data/localProjects.js` عشان نتأكد إن كارت الفيديو شغال قبل النشر. وقت النشر الصف بتاعه هيتضاف في تاب "المشاريع" في الشيت (القسم `ai`، والصور/الفيديو هتترفع مع الريبو)، وساعتها امسح الكائن من `localProjects.js`. اللينكات النهائية هتبقى على GitHub Pages.
+`public/media/penicillin.mp4` و `public/media/penicillin-poster.jpg` هما فيديو البنسلين اللي اتعمل لـ BioMED. مشروع الفيديو ده مسجّل كصف في تاب "المشاريع" في الشيت (القسم `ai`، و`فيديو` = `media/penicillin.mp4`، و`لينك الصورة` = `media/penicillin-poster.jpg`)، فمش محتاج أي كود.
 
 ## الموشن
 
@@ -62,7 +62,7 @@ src/
   App.jsx            الصفحة كلها
   i18n.js            نصوص عربي/إنجليزي
   index.css          توكنز التصميم + ستايل السكة والماركيه
-  data/              sheetConfig · snapshot · localProjects · parse · useSiteData
+  data/              sheetConfig · snapshot · parse · useSiteData
   lib/               useRail · useTilt · motion · Reveal
   components/        Nav · Hero · Marquee · WorkRail · Lightbox · باقي الأقسام
 public/              الصور + media/ (فيديوهات)

@@ -1,7 +1,7 @@
 /* ============================================================
    snapshot.js — نسخة محفوظة من بيانات الموقع
    بتظهر لو الشيت مش متاح وجهاز الزائر ماعندهوش نسخة أحدث.
-   دي آخر نسخة محفوظة يوم ٨ ديسمبر ٢٠٢٦.
+   دي آخر نسخة محفوظة يوم ١٤ ديسمبر ٢٠٢٦.
    ============================================================ */
 export const SNAPSHOT = {
  "settings": {
@@ -62,12 +62,15 @@ export const SNAPSHOT = {
     "ta-pledge.webp"
    ],
    "poster": "ta-cover.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 1,
+   "_i": 0
   },
   {
    "cat": "posters",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Movie posters",
     "ar": ""
@@ -91,12 +94,15 @@ export const SNAPSHOT = {
     "film-football.webp"
    ],
    "poster": "film-adventure.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 2,
+   "_i": 1
   },
   {
    "cat": "social",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Burger Delight, full social campaign",
     "ar": ""
@@ -130,7 +136,10 @@ export const SNAPSHOT = {
     "burg-8.webp"
    ],
    "poster": "burg-1.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 3,
+   "_i": 2
   },
   {
    "cat": "pharma",
@@ -157,12 +166,15 @@ export const SNAPSHOT = {
     "vc-mock.webp"
    ],
    "poster": "vc-ad.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 4,
+   "_i": 3
   },
   {
    "cat": "brand",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Origin Clinic",
     "ar": ""
@@ -180,12 +192,15 @@ export const SNAPSHOT = {
     "behance-2.webp"
    ],
    "poster": "behance-2.webp",
-   "link": "https://www.behance.net/gallery/255665525/Origin-Clinic-Healthcare-Brand-Identity"
+   "link": "https://www.behance.net/gallery/255665525/Origin-Clinic-Healthcare-Brand-Identity",
+   "year": "",
+   "_o": 5,
+   "_i": 4
   },
   {
    "cat": "brand",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Aurevia",
     "ar": ""
@@ -203,12 +218,15 @@ export const SNAPSHOT = {
     "behance-3.webp"
    ],
    "poster": "behance-3.webp",
-   "link": "https://www.behance.net/gallery/255146363/Aurevia-Perfume-Brand-Identity"
+   "link": "https://www.behance.net/gallery/255146363/Aurevia-Perfume-Brand-Identity",
+   "year": "",
+   "_o": 6,
+   "_i": 5
   },
   {
    "cat": "brand",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Kitsush",
     "ar": ""
@@ -226,12 +244,15 @@ export const SNAPSHOT = {
     "behance-4.webp"
    ],
    "poster": "behance-4.webp",
-   "link": "https://www.behance.net/gallery/253003059/Kitsush-Modern-Sushi-Brand-Identity"
+   "link": "https://www.behance.net/gallery/253003059/Kitsush-Modern-Sushi-Brand-Identity",
+   "year": "",
+   "_o": 7,
+   "_i": 6
   },
   {
    "cat": "social",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Campaign design, Instagram",
     "ar": ""
@@ -249,7 +270,10 @@ export const SNAPSHOT = {
     "behance-1.webp"
    ],
    "poster": "behance-1.webp",
-   "link": "https://www.behance.net/gallery/257269577/campaign-design-Instagram"
+   "link": "https://www.behance.net/gallery/257269577/campaign-design-Instagram",
+   "year": "",
+   "_o": 8,
+   "_i": 7
   },
   {
    "cat": "posters",
@@ -280,7 +304,10 @@ export const SNAPSHOT = {
     "type-4.webp"
    ],
    "poster": "type-1.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 9,
+   "_i": 8
   },
   {
    "cat": "ai",
@@ -303,7 +330,10 @@ export const SNAPSHOT = {
     "doctor-vs-internet.mp4"
    ],
    "poster": "doctor-vs-internet.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 10,
+   "_i": 9
   },
   {
    "cat": "ai",
@@ -326,7 +356,36 @@ export const SNAPSHOT = {
     "ai-street.mp4"
    ],
    "poster": "ai-street.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 11,
+   "_i": 10
+  },
+  {
+   "cat": "ai",
+   "feat": false,
+   "wide": false,
+   "t": {
+    "en": "Penicillin, the story",
+    "ar": "البنسلين، الحكاية"
+   },
+   "k": {
+    "en": "AI video · Pharma",
+    "ar": "فيديو AI · أدوية"
+   },
+   "d": {
+    "en": "A 42-second story about the discovery of penicillin, made for BioMED.",
+    "ar": "حكاية ٤٢ ثانية عن اكتشاف البنسلين، معمولة لـ BioMED."
+   },
+   "names": [],
+   "imgs": [
+    "media/penicillin.mp4"
+   ],
+   "poster": "media/penicillin-poster.jpg",
+   "link": "",
+   "year": "",
+   "_o": 11.5,
+   "_i": 18
   },
   {
    "cat": "posters",
@@ -349,7 +408,10 @@ export const SNAPSHOT = {
     "jiwar.webp"
    ],
    "poster": "jiwar.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 12,
+   "_i": 11
   },
   {
    "cat": "pharma",
@@ -372,7 +434,10 @@ export const SNAPSHOT = {
     "post-1500.webp"
    ],
    "poster": "post-1500.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 13,
+   "_i": 12
   },
   {
    "cat": "pharma",
@@ -395,7 +460,10 @@ export const SNAPSHOT = {
     "post-storage.webp"
    ],
    "poster": "post-storage.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 14,
+   "_i": 13
   },
   {
    "cat": "pharma",
@@ -418,7 +486,10 @@ export const SNAPSHOT = {
     "post-stigma.webp"
    ],
    "poster": "post-stigma.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 15,
+   "_i": 14
   },
   {
    "cat": "pharma",
@@ -441,7 +512,10 @@ export const SNAPSHOT = {
     "post-handshake.webp"
    ],
    "poster": "post-handshake.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 16,
+   "_i": 15
   },
   {
    "cat": "pharma",
@@ -464,12 +538,15 @@ export const SNAPSHOT = {
     "post-aidsday.webp"
    ],
    "poster": "post-aidsday.webp",
-   "link": ""
+   "link": "",
+   "year": "",
+   "_o": 17,
+   "_i": 16
   },
   {
    "cat": "social",
    "feat": false,
-   "wide": true,
+   "wide": false,
    "t": {
     "en": "Breeze cafe",
     "ar": ""
@@ -487,7 +564,10 @@ export const SNAPSHOT = {
     "behance-5.webp"
    ],
    "poster": "behance-5.webp",
-   "link": "https://www.behance.net/gallery/212713173/Breeze-cafe"
+   "link": "https://www.behance.net/gallery/212713173/Breeze-cafe",
+   "year": "",
+   "_o": 18,
+   "_i": 17
   }
  ],
  "certs": [
