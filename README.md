@@ -1,4 +1,6 @@
-# Mohamed Ramadan, portfolio
-Static site (HTML, CSS, JS). Live: https://mohammed-ramadann.github.io/
-- Add work: edit `projects.js` and upload the image to the repo root. See HOW-TO-UPDATE-AR.md (Arabic).
-- Text: `index.html`. Arabic text: `AR` object in `main.js`. Design: `style.css`.
+# mohammed-ramadann.github.io
+
+الموقع الشخصي لمحمد رمضان. النسخة الحالية React + Vite + Tailwind (v8).
+
+- النشر: محتوى `dist` بيتبني من السورس اللي في برانش `source` وبيتحط هنا في جذر `main` (GitHub Pages = main / root).
+- الرجوع للنسخة القديمة (v7 الاستاتيك): tag `v7-static-2026-12-14` أو برانش `backup-v7`.
