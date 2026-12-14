@@ -41,19 +41,25 @@ function useRotator(words, enabled) {
   useEffect(() => {
     if (!enabled) { setTxt(words[0] || ''); return }
     let i = 0
-    let c = 0
-    let del = false
+    let c = (words[0] || '').length
+    let del = true
     let tid = 0
+    setTxt(words[0] || '')
     const tick = () => {
       const s = words[i % words.length] || ''
-      c += del ? -1 : 1
-      setTxt(s.slice(0, c))
-      let wait = del ? 36 : 76
-      if (!del && c >= s.length) { del = true; wait = 1500 }
-      else if (del && c <= 0) { del = false; i = (i + 1) % words.length; wait = 220 }
-      tid = setTimeout(tick, wait)
+      if (!del) {
+        c += 1
+        setTxt(s.slice(0, c))
+        if (c >= s.length) { del = true; tid = setTimeout(tick, 1900); return }
+        tid = setTimeout(tick, 55)
+        return
+      }
+      c -= 1
+      setTxt(s.slice(0, Math.max(c, 0)))
+      if (c <= 0) { del = false; i = (i + 1) % words.length; c = 0; tid = setTimeout(tick, 260); return }
+      tid = setTimeout(tick, 26)
     }
-    tid = setTimeout(tick, 500)
+    tid = setTimeout(tick, 1900)
     return () => clearTimeout(tid)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, enabled])
