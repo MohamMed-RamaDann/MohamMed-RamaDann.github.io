@@ -73,9 +73,10 @@
     st.measure = function () {
       const cs = getComputedStyle(st.el);
       const gap = parseFloat(cs.columnGap || cs.gap || '0') || 0;
-      const w = st.nodes[0] ? st.nodes[0].getBoundingClientRect().width : 0;
+      const w = st.nodes[0] ? st.nodes[0].offsetWidth : 0;
+      const at = st.step ? st.offset / st.step : st.index;
       st.step = w + gap;
-      st.offset = st.index * st.step;
+      st.offset = at * st.step;
       st.el.style.transform = 'translate3d(' + st.offset + 'px,0,0)';
     };
 
