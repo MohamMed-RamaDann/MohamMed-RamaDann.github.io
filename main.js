@@ -16,7 +16,7 @@ function render(f){
     b.setAttribute('aria-label','Open '+L(p.t));
     var lz=i<3?'eager':'lazy';
     if(p.feat){
-      b.innerHTML='<img class="cv" loading="'+lz+'" src="'+p.poster+'" alt="'+esc(L(p.t))+' cover"><div class="m"><span class="k">'+esc(L(p.k))+'</span><h3>'+esc(L(p.t))+'</h3>'+(L(p.d)?'<p>'+esc(L(p.d))+'</p>':'')+'<div class="strip">'+p.imgs.slice(1,6).filter(function(s){return !isVid(s)}).map(function(s){return'<img loading="lazy" src="'+s+'" alt="">'}).join('')+'</div><span class="n" dir="ltr">'+p.imgs.length+' slides</span></div>';
+      b.innerHTML='<img class="cv" loading="'+lz+'" src="'+p.poster+'" alt="'+esc(L(p.t))+' cover"><div class="m"><span class="k">'+esc(L(p.k))+'</span><h3>'+esc(L(p.t))+'</h3>'+(L(p.d)?'<p>'+esc(L(p.d))+'</p>':'')+'<div class="strip">'+p.imgs.slice(1,6).filter(function(s){return !isVid(s)}).map(function(s,i){return'<img loading="lazy" decoding="async" src="'+s+'" alt="'+esc(L(p.t))+' - slide '+(i+2)+'">'}).join('')+'</div><span class="n" dir="ltr">'+p.imgs.length+' slides</span></div>';
     }else{
       b.innerHTML='<img loading="'+lz+'" src="'+p.poster+'" alt="'+esc(L(p.t))+'">'+(p.imgs.some(isVid)?'<span class="play" aria-hidden="true">▶</span>':'')+'<div class="m"><span class="k">'+esc(L(p.k))+'</span><h3>'+esc(L(p.t))+'</h3></div>';
     }
@@ -69,7 +69,7 @@ document.querySelectorAll('.sec h2,.tl li,.chips li,.serv li,.about>*,.two>*,.sk
  st.textContent='Sending...';fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:d}).then(function(r){if(!r.ok)throw 0;st.textContent='Thanks. I got your message and will reply soon.';f.reset()}).catch(function(){st.textContent='Could not send. Please email me directly.'})})})();
 
 // marquee of work
-function marq(){var t=document.getElementById('track'),h='';if(!t)return;P.forEach(function(p){h+='<img loading="lazy" alt="" src="'+p.poster+'">'});t.innerHTML=h+h}marq();
+function marq(){var t=document.getElementById('track'),h='';if(!t)return;P.forEach(function(p){var f=p.poster,s=/^[\w-]+\.webp$/.test(f)?'thumbs/'+f:f;h+='<img loading="lazy" decoding="async" width="120" height="150" alt="" src="'+s+'" data-full="'+esc(f)+'">'});t.innerHTML=h+h;[].forEach.call(t.querySelectorAll('img[data-full]'),function(im){im.addEventListener('error',function(){var f=im.getAttribute('data-full');if(f&&im.getAttribute('src')!==f){im.removeAttribute('data-full');im.src=f}})})}marq();
 // portrait parallax
 (function(){if(!matchMedia('(hover:hover)').matches)return;var c=document.querySelector('.hero .card'),hr=document.querySelector('.hero');hr.addEventListener('mousemove',function(e){var r=hr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)'});hr.addEventListener('mouseleave',function(){c.style.transform=''})})();
 

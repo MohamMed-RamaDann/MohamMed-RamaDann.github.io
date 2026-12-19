@@ -1,0 +1,5 @@
+# robots.txt - Mohamed Ramadan portfolio
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammed-ramadann.github.io/sitemap.xml
