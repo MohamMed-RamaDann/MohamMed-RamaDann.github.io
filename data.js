@@ -9,6 +9,26 @@
   var SNAP = window.SNAPSHOT || { settings: {}, projects: [], certs: [] };
   var DEMO = !!CFG.DEMO_MODE;
 
+  /* ---------- عداد المشاريع في الهيرو: بيتحسب من عدد المشاريع الظاهرة، مش رقم ثابت ---------- */
+  var STAT = document.querySelector('.stats b[data-count]');
+  if (STAT && STAT.parentNode) {
+    var STAT_FRESH = STAT.cloneNode(true);
+    STAT_FRESH.removeAttribute('data-count');
+    STAT.parentNode.replaceChild(STAT_FRESH, STAT);
+    STAT = STAT_FRESH;
+  }
+  function setProjectCount(n) {
+    if (!STAT || !(n > 0)) return;
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / 700, 1);
+      STAT.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   /* ---------- 1) قارئ CSV (بيتعامل مع الفواصل والاقتباسات والأسطر الجديدة) ---------- */
   function parseCsv(text) {
     var rows = [], row = [], cell = '', q = false, i, ch;
@@ -225,6 +245,7 @@
     window.CERTS = SNAP.certs || [];
     if (warn && !DEMO) showWarn();
     boot();
+    setProjectCount((window.PROJECTS || []).length);
   }
 
   /* ---------- 7) القراءة ---------- */
@@ -288,6 +309,7 @@
       if (bad) showWarn();
       else writeCache(res[0], res[1], res[2]);
       boot();
+      setProjectCount((res[0] || []).length);
     });
   }
 
