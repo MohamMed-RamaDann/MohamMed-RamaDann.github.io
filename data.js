@@ -208,7 +208,7 @@
   }
 
   /* ---------- 6) كاش على جهاز الزائر + تنبيه لو الشيت مش متاح ---------- */
-  var CACHE_KEY = 'pf-data-v1';
+  var CACHE_KEY = 'pf-data-v2';
 
   function readCache() {
     try {
