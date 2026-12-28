@@ -170,7 +170,6 @@
     if (n >= 9 && Math.random() < 0.3) { l.kind = 'drift'; l.amp = rand(38, 92); l.w = rand(0.7, 1.3); }
     else if (n >= 18 && Math.random() < 0.26) { l.kind = 'orbit'; l.R = rand(42, 78); l.w = rand(0.45, 0.85); l.cx = x; l.cy = y; }
     S.lanterns.push(l);
-    DBG.push({e:'gen', id:l.id, x:Math.round(x), y:Math.round(y), kind:l.kind});
     // شهب بين الفوانيس
     const sparks = Math.random() < 0.72 ? randi(1, 2) : 0;
     for (let k = 0; k < sparks; k++) {
@@ -232,8 +231,6 @@
     elBestHud.textContent = S.best;
     elBestMenu.textContent = S.best;
   }
-  const DBG = window.__DBG = [];
-
   // ---------- effects ----------
   function burst(x, y, n, warm, spd, life) {
     for (let i = 0; i < n; i++) {
@@ -262,7 +259,6 @@
     S.fly = { travelled: 0 };
     S.leftLast = false;
     S.orbit = null;
-    DBG.push({e:'rel', x:Math.round(f.x), y:Math.round(f.y), ux:Math.round(ux), uy:Math.round(uy), t:Math.round(S.t*100)/100});
     Sound.whoosh();
     addRing(S.fire.x, S.fire.y, 6, 34, 0.32, false);
     for (let i = 0; i < 5; i++) {
@@ -280,7 +276,6 @@
     const a = Math.atan2(dy, dx);
     S.orbit = { l, r: clamp(d, ORBIT_MIN, ORBIT_MAX), a, dir, w: orbitSpeed() };
     S.fly = null; S.lastL = l; S.leftLast = false;
-    DBG.push({e:'cap', id:l.id, d:Math.round(d), r:Math.round(clamp(d,ORBIT_MIN,ORBIT_MAX)), t:Math.round(S.t*100)/100});
 
     if (!l.lit) {
       l.lit = true; l.glow = 0;
@@ -314,7 +309,6 @@
 
   function gameOver() {
     if (S.mode !== 'play') return;
-    DBG.push({e:'over', x:Math.round(S.fire.x), y:Math.round(S.fire.y), t:Math.round(S.t*100)/100});
     S.mode = 'over'; S.overT = 0; S.overShown = false;
     S.orbit = null; S.fly = null;
     Sound.fail(); shake(11);
